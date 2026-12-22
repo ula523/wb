@@ -1,6 +1,8 @@
 const getGoods = () => {
   const links = document.querySelectorAll(".navigation-link");
+  const more = document.querySelector(".more");
 
+  console.log(more);
   const renderGoods = (goods) => {
     const goodsContainer = document.querySelector(".long-goods-list");
 
@@ -60,6 +62,14 @@ const getGoods = () => {
     window.location.pathname === "/goods.html"
   ) {
     renderGoods(JSON.parse(localStorage.getItem("goods")));
+  }
+
+  if (more) {
+    more.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      getData(); //получает данные при клике
+    });
   }
 
   //   localStorage.setItem("goods", JSON.stringify([1, 2, 3, 4, 5])); //метод для записи
